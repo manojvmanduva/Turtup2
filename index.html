@@ -1,16 +1,132 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>replit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turtup - Turnkey Home Investment</title>
   <link href="style.css" rel="stylesheet" type="text/css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-  Hello world
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo-section">
+          <div class="logo">🏠</div>
+          <h1 class="company-name">Turtup</h1>
+        </div>
+        <nav class="nav-menu">
+          <a href="#why-turtup" class="nav-link">Why Turtup</a>
+          <a href="#properties" class="nav-link">Properties</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h2 class="hero-title">Turnkey Real Estate Investment Made Simple</h2>
+          <p class="hero-description">
+            Discover premium investment properties that generate passive income from day one. 
+            We handle everything from acquisition to property management, so you can focus on growing your wealth.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary">Get Started</button>
+            <button class="btn btn-secondary">View Properties</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-number">500+</span>
+              <span class="stat-label">Properties Managed</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">12%</span>
+              <span class="stat-label">Average ROI</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">1000+</span>
+              <span class="stat-label">Happy Investors</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Beautiful independent house for investment" class="house-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Turtup Section -->
+  <section id="why-turtup" class="why-section">
+    <div class="container">
+      <h2 class="section-title">Why Choose Turtup?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 class="feature-title">Turnkey Solutions</h3>
+          <p class="feature-description">Complete end-to-end service from property selection to ongoing management.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3 class="feature-title">Proven Returns</h3>
+          <p class="feature-description">Track record of delivering consistent rental income and property appreciation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3 class="feature-title">Risk Management</h3>
+          <p class="feature-description">Comprehensive insurance and tenant screening to protect your investment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Properties Section -->
+  <section id="properties" class="properties-section">
+    <div class="container">
+      <h2 class="section-title">Featured Properties</h2>
+      <div class="properties-grid">
+        <div class="property-card">
+          <img src="https://images.unsplash.com/photo-1605276373954-0c4a0dac5cc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern family home" class="property-image">
+          <div class="property-info">
+            <h3 class="property-title">Modern Family Home</h3>
+            <p class="property-location">Austin, TX</p>
+            <div class="property-details">
+              <span class="property-price">$485,000</span>
+              <span class="property-roi">11.2% ROI</span>
+            </div>
+          </div>
+        </div>
+        <div class="property-card">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Contemporary townhouse" class="property-image">
+          <div class="property-info">
+            <h3 class="property-title">Contemporary Townhouse</h3>
+            <p class="property-location">Phoenix, AZ</p>
+            <div class="property-details">
+              <span class="property-price">$395,000</span>
+              <span class="property-roi">13.5% ROI</span>
+            </div>
+          </div>
+        </div>
+        <div class="property-card">
+          <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Suburban villa" class="property-image">
+          <div class="property-info">
+            <h3 class="property-title">Suburban Villa</h3>
+            <p class="property-location">Tampa, FL</p>
+            <div class="property-details">
+              <span class="property-price">$525,000</span>
+              <span class="property-roi">10.8% ROI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script src="script.js"></script>
 </body>
-
 </html>
