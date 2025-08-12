@@ -226,6 +226,42 @@ const oogwayResponses = [
   "Knowledge is your greatest asset. Study the market before investing your money."
 ];
 
+// Font Selector Functionality
+let originalFont = 'Montserrat';
+let currentFont = originalFont;
+
+function loadGoogleFont(fontFamily) {
+  // Check if font link already exists
+  const existingLink = document.querySelector(`link[data-font="${fontFamily}"]`);
+  if (existingLink) return;
+
+  // Create and append font link
+  const link = document.createElement('link');
+  link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(' ', '+'}:wght@400;500;600;700&display=swap`;
+  link.rel = 'stylesheet';
+  link.setAttribute('data-font', fontFamily);
+  document.head.appendChild(link);
+}
+
+function applyFont(fontFamily) {
+  currentFont = fontFamily;
+  document.body.style.fontFamily = `'${fontFamily}', sans-serif`;
+  
+  // Update preview text
+  const previewText = document.querySelector('.preview-text');
+  if (previewText) {
+    previewText.style.fontFamily = `'${fontFamily}', sans-serif`;
+  }
+}
+
+function resetFont() {
+  applyFont(originalFont);
+  const fontSelector = document.getElementById('fontSelector');
+  if (fontSelector) {
+    fontSelector.value = originalFont;
+  }
+}
+
 // Add intersection observer for animations
 const observerOptions = {
   threshold: 0.1,
@@ -341,4 +377,33 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   });
+
+  // Font Selector functionality
+  const fontSelector = document.getElementById('fontSelector');
+  const resetFontBtn = document.getElementById('resetFont');
+
+  if (fontSelector) {
+    // Pre-load all Google Fonts
+    const fonts = [
+      'Lato', 'Open Sans', 'Inter', 'Roboto', 'Poppins', 
+      'Source Sans Pro', 'Nunito', 'PT Sans', 'Raleway', 
+      'Ubuntu', 'Work Sans'
+    ];
+    
+    fonts.forEach(font => loadGoogleFont(font));
+
+    fontSelector.addEventListener('change', function() {
+      const selectedFont = this.value;
+      loadGoogleFont(selectedFont);
+      
+      // Small delay to ensure font is loaded
+      setTimeout(() => {
+        applyFont(selectedFont);
+      }, 100);
+    });
+  }
+
+  if (resetFontBtn) {
+    resetFontBtn.addEventListener('click', resetFont);
+  }
 });

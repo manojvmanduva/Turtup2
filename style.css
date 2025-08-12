@@ -861,6 +861,92 @@ body {
   }
 }
 
+/* Font Selector Section */
+.font-selector-section {
+  background: #2f2f2f;
+  padding: 3rem 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.font-selector-widget {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.font-selector-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2f2f2f;
+  margin-bottom: 0.5rem;
+}
+
+.font-selector-description {
+  color: #666;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.font-selector-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.font-dropdown {
+  padding: 10px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  color: #2f2f2f;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+  min-width: 200px;
+}
+
+.font-dropdown:focus {
+  outline: none;
+  border-color: #7fdddd;
+  box-shadow: 0 0 0 3px rgba(127, 221, 221, 0.1);
+}
+
+.font-reset-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
+  color: #2f2f2f;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.font-reset-btn:hover {
+  transform: translateY(-2px);
+}
+
+.font-preview {
+  background: #f7fafc;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+}
+
+.preview-text {
+  font-size: 1.2rem;
+  color: #2f2f2f;
+  margin: 0;
+  line-height: 1.5;
+}
+
 @media (max-width: 480px) {
   .container {
     padding: 0 15px;
@@ -876,5 +962,13 @@ body {
 
   .company-name {
     font-size: 1.5rem;
+  }
+
+  .font-selector-controls {
+    flex-direction: column;
+  }
+
+  .font-dropdown {
+    min-width: 100%;
   }
 }
