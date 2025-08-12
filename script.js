@@ -237,9 +237,22 @@ function loadGoogleFont(fontFamily) {
 
   // Create and append font link
   const link = document.createElement('link');
-  link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(' ', '+')}:wght@400;500;600;700&display=swap`;
+  link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, '+')}:wght@400;500;600;700&display=swap`;
   link.rel = 'stylesheet';
   link.setAttribute('data-font', fontFamily);
+  document.head.appendChild(link);
+}
+
+function loadSerifFont(fontFamily) {
+  // Check if font link already exists
+  const existingLink = document.querySelector(`link[data-serif-font="${fontFamily}"]`);
+  if (existingLink) return;
+
+  // Create and append font link
+  const link = document.createElement('link');
+  link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(/ /g, '+')}:wght@400;500;600;700&display=swap`;
+  link.rel = 'stylesheet';
+  link.setAttribute('data-serif-font', fontFamily);
   document.head.appendChild(link);
 }
 
@@ -254,11 +267,29 @@ function applyFont(fontFamily) {
   }
 }
 
+function applyHeadingFont(fontFamily) {
+  const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .feature-title, .property-title, .blog-title, .cta-title, .oogway-title, .modal-title, .form-title, .company-name, .font-selector-title');
+  headings.forEach(heading => {
+    heading.style.fontFamily = `'${fontFamily}', serif`;
+  });
+  
+  // Update heading preview
+  const headingPreview = document.querySelector('.heading-preview');
+  if (headingPreview) {
+    headingPreview.style.fontFamily = `'${fontFamily}', serif`;
+  }
+}
+
 function resetFont() {
   applyFont(originalFont);
+  applyHeadingFont('Playfair Display');
   const fontSelector = document.getElementById('fontSelector');
+  const headingFontSelector = document.getElementById('headingFontSelector');
   if (fontSelector) {
     fontSelector.value = originalFont;
+  }
+  if (headingFontSelector) {
+    headingFontSelector.value = 'Playfair Display';
   }
 }
 
@@ -380,6 +411,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Font Selector functionality
   const fontSelector = document.getElementById('fontSelector');
+  const headingFontSelector = document.getElementById('headingFontSelector');
   const resetFontBtn = document.getElementById('resetFont');
 
   if (fontSelector) {
@@ -401,6 +433,32 @@ document.addEventListener('DOMContentLoaded', function() {
         applyFont(selectedFont);
       }, 100);
     });
+  }
+
+  if (headingFontSelector) {
+    // Pre-load serif fonts
+    const serifFonts = [
+      'Playfair Display', 'Crimson Text', 'Merriweather', 'Lora', 
+      'Georgia', 'Source Serif Pro', 'Libre Baskerville', 'Cormorant Garamond',
+      'Vollkorn', 'Neuton', 'Bitter'
+    ];
+    
+    serifFonts.forEach(font => loadSerifFont(font));
+
+    headingFontSelector.addEventListener('change', function() {
+      const selectedFont = this.value;
+      loadSerifFont(selectedFont);
+      
+      // Small delay to ensure font is loaded
+      setTimeout(() => {
+        applyHeadingFont(selectedFont);
+      }, 100);
+    });
+
+    // Set default heading font
+    setTimeout(() => {
+      applyHeadingFont('Playfair Display');
+    }, 100);
   }
 
   if (resetFontBtn) {

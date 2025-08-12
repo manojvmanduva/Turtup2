@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -12,12 +11,13 @@ html {
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
 
 body {
   font-family: 'Montserrat', sans-serif;
   line-height: 1.6;
-  color: #2f2f2f;
-  background-color: #fff;
+  color: #2E3B4E;
+  background-color: #F8F1E9;
 }
 
 .container {
@@ -50,7 +50,7 @@ body {
 
 .logo {
   font-size: 2rem;
-  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -60,7 +60,7 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
 }
 
 .nav-menu {
@@ -70,20 +70,20 @@ body {
 
 .nav-link {
   text-decoration: none;
-  color: #2f2f2f;
+  color: #2E3B4E;
   font-weight: 500;
   font-size: 1rem;
   transition: color 0.3s ease;
 }
 
 .nav-link:hover {
-  color: #7fdddd;
+  color: #006064;
 }
 
 /* Hero Section */
 .hero {
   padding: 4rem 0;
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  background: linear-gradient(135deg, #F8F1E9 0%, #D8A48F 100%);
 }
 
 .hero-content {
@@ -94,17 +94,17 @@ body {
 }
 
 .hero-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 3rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
   margin-bottom: 1.5rem;
   line-height: 1.2;
 }
 
 .hero-description {
   font-size: 1.2rem;
-  color: #2f2f2f;
+  color: #2E3B4E;
   margin-bottom: 2rem;
   line-height: 1.6;
 }
@@ -126,25 +126,25 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
-  color: #2f2f2f;
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
+  color: #F8F1E9;
   font-weight: 600;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(127, 221, 221, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 96, 100, 0.3);
 }
 
 .btn-secondary {
   background: transparent;
-  color: #7fdddd;
-  border: 2px solid #7fdddd;
+  color: #006064;
+  border: 2px solid #006064;
 }
 
 .btn-secondary:hover {
-  background: #7fdddd;
-  color: #2f2f2f;
+  background: #006064;
+  color: #F8F1E9;
 }
 
 .hero-stats {
@@ -162,7 +162,7 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-size: 2rem;
   font-weight: 700;
-  color: #ffd700;
+  color: #194D33;
 }
 
 .stat-label {
@@ -185,14 +185,14 @@ body {
 /* Why Section */
 .why-section {
   padding: 5rem 0;
-  background: #fff;
+  background: #F8F1E9;
 }
 
 .section-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 2.5rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
   text-align: center;
   margin-bottom: 3rem;
 }
@@ -221,22 +221,22 @@ body {
 }
 
 .feature-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2f2f2f;
+  color: #006064;
   margin-bottom: 1rem;
 }
 
 .feature-description {
-  color: #2f2f2f;
+  color: #2E3B4E;
   line-height: 1.6;
 }
 
 /* Properties Section */
 .properties-section {
   padding: 5rem 0;
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  background: linear-gradient(135deg, #F8F1E9 0%, #D8A48F 100%);
 }
 
 .properties-grid {
@@ -246,7 +246,7 @@ body {
 }
 
 .property-card {
-  background: white;
+  background: #fff;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -268,10 +268,10 @@ body {
 }
 
 .property-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.3rem;
   font-weight: 600;
-  color: #2f2f2f;
+  color: #006064;
   margin-bottom: 0.5rem;
 }
 
@@ -287,15 +287,15 @@ body {
 }
 
 .property-price {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
 }
 
 .property-roi {
-  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
-  color: #2f2f2f;
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
+  color: #F8F1E9;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.9rem;
@@ -313,16 +313,16 @@ body {
 }
 
 .form-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
   margin-bottom: 0.5rem;
   text-align: center;
 }
 
 .form-description {
-  color: #2f2f2f;
+  color: #2E3B4E;
   text-align: center;
   margin-bottom: 1.5rem;
 }
@@ -342,8 +342,8 @@ body {
 
 .email-input:focus {
   outline: none;
-  border-color: #7fdddd;
-  box-shadow: 0 0 0 3px rgba(127, 221, 221, 0.1);
+  border-color: #006064;
+  box-shadow: 0 0 0 3px rgba(0, 96, 100, 0.1);
 }
 
 .email-input.invalid {
@@ -377,7 +377,7 @@ body {
 /* Testimonials Section */
 .testimonials-section {
   padding: 5rem 0;
-  background: #fff;
+  background: #F8F1E9;
 }
 
 .testimonials-carousel {
@@ -406,7 +406,7 @@ body {
 
 .testimonial-text {
   font-size: 1.3rem;
-  color: #2f2f2f;
+  color: #2E3B4E;
   font-style: italic;
   margin-bottom: 2rem;
   line-height: 1.6;
@@ -422,7 +422,7 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #2f2f2f;
+  color: #2E3B4E;
   margin-bottom: 0.25rem;
 }
 
@@ -448,13 +448,13 @@ body {
 }
 
 .dot.active {
-  background: #7fdddd;
+  background: #006064;
 }
 
 /* Ask Oogway Widget */
 .oogway-section {
   padding: 5rem 0;
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  background: linear-gradient(135deg, #F8F1E9 0%, #D8A48F 100%);
 }
 
 .oogway-widget {
@@ -473,10 +473,10 @@ body {
 }
 
 .oogway-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 2rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
   margin-bottom: 0.5rem;
 }
 
@@ -499,19 +499,19 @@ body {
   transition: all 0.3s ease;
   cursor: pointer;
   background: #f7fafc;
-  color: #7fdddd;
+  color: #006064;
   font-weight: 500;
 }
 
 .oogway-input:hover {
-  border-color: #7fdddd;
-  box-shadow: 0 0 0 3px rgba(127, 221, 221, 0.1);
+  border-color: #006064;
+  box-shadow: 0 0 0 3px rgba(0, 96, 100, 0.1);
 }
 
 .oogway-submit {
   padding: 12px 24px;
-  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
-  color: #2f2f2f;
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
+  color: #F8F1E9;
   border: none;
   border-radius: 12px;
   font-weight: 600;
@@ -558,10 +558,10 @@ body {
 }
 
 .modal-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
   margin: 0;
 }
 
@@ -583,11 +583,11 @@ body {
 
 .modal-close:hover {
   background: #f7fafc;
-  color: #2f2f2f;
+  color: #2E3B4E;
 }
 
 .modal-description {
-  color: #2f2f2f;
+  color: #2E3B4E;
   margin-bottom: 1.5rem;
   text-align: center;
   line-height: 1.6;
@@ -608,8 +608,8 @@ body {
 
 .modal-email-input:focus {
   outline: none;
-  border-color: #7fdddd;
-  box-shadow: 0 0 0 3px rgba(127, 221, 221, 0.1);
+  border-color: #006064;
+  box-shadow: 0 0 0 3px rgba(0, 96, 100, 0.1);
 }
 
 .modal-email-input.invalid {
@@ -633,7 +633,7 @@ body {
 /* Blog Section */
 .blog-section {
   padding: 5rem 0;
-  background: #fff;
+  background: #F8F1E9;
 }
 
 .blog-grid {
@@ -676,8 +676,8 @@ body {
 }
 
 .blog-category {
-  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
-  color: #2f2f2f;
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
+  color: #F8F1E9;
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 0.8rem;
@@ -685,35 +685,35 @@ body {
 }
 
 .blog-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.3rem;
   font-weight: 600;
-  color: #2f2f2f;
+  color: #006064;
   margin-bottom: 1rem;
   line-height: 1.4;
 }
 
 .blog-excerpt {
-  color: #2f2f2f;
+  color: #2E3B4E;
   line-height: 1.6;
   margin-bottom: 1.5rem;
 }
 
 .blog-read-more {
-  color: #7fdddd;
+  color: #006064;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.3s ease;
 }
 
 .blog-read-more:hover {
-  color: #ffd700;
+  color: #194D33;
 }
 
 /* CTA Section */
 .cta-section {
-  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
-  color: #2f2f2f;
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
+  color: #F8F1E9;
   padding: 4rem 0;
   text-align: center;
 }
@@ -724,7 +724,7 @@ body {
 }
 
 .cta-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -763,13 +763,13 @@ body {
 .cta-submit {
   white-space: nowrap;
   background: rgba(47, 47, 47, 0.2);
-  border: 2px solid #2f2f2f;
-  color: #2f2f2f;
+  border: 2px solid #2E3B4E;
+  color: #2E3B4E;
 }
 
 .cta-submit:hover {
-  background: #2f2f2f;
-  color: white;
+  background: #2E3B4E;
+  color: #F8F1E9;
 }
 
 /* Responsive Design */
@@ -863,7 +863,7 @@ body {
 
 /* Font Selector Section */
 .font-selector-section {
-  background: #2f2f2f;
+  background: #2E3B4E;
   padding: 3rem 0;
   border-top: 1px solid #e2e8f0;
 }
@@ -879,10 +879,10 @@ body {
 }
 
 .font-selector-title {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Playfair Display', serif;
   font-size: 1.8rem;
   font-weight: 700;
-  color: #2f2f2f;
+  color: #006064;
   margin-bottom: 0.5rem;
 }
 
@@ -906,7 +906,7 @@ body {
   border-radius: 8px;
   font-size: 1rem;
   background: white;
-  color: #2f2f2f;
+  color: #2E3B4E;
   cursor: pointer;
   transition: border-color 0.3s ease;
   min-width: 200px;
@@ -914,14 +914,14 @@ body {
 
 .font-dropdown:focus {
   outline: none;
-  border-color: #7fdddd;
-  box-shadow: 0 0 0 3px rgba(127, 221, 221, 0.1);
+  border-color: #006064;
+  box-shadow: 0 0 0 3px rgba(0, 96, 100, 0.1);
 }
 
 .font-reset-btn {
   padding: 10px 20px;
-  background: linear-gradient(135deg, #7fdddd 0%, #ffd700 100%);
-  color: #2f2f2f;
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
+  color: #F8F1E9;
   border: none;
   border-radius: 8px;
   font-weight: 600;
@@ -942,7 +942,7 @@ body {
 
 .preview-text {
   font-size: 1.2rem;
-  color: #2f2f2f;
+  color: #2E3B4E;
   margin: 0;
   line-height: 1.5;
 }
