@@ -209,30 +209,49 @@
           <p class="oogway-subtitle">Get wise investment advice</p>
         </div>
         <div class="oogway-content">
-          <div class="prompt-suggestions">
-            <div class="cycling-prompts" id="cyclingPrompts">
-              <span class="prompt-text active">How do I start real estate investing?</span>
-              <span class="prompt-text">What's the best ROI strategy?</span>
-              <span class="prompt-text">Should I invest in rental properties?</span>
-              <span class="prompt-text">How to diversify my portfolio?</span>
-            </div>
-          </div>
           <div class="oogway-input-container">
             <input 
               type="text" 
               id="oogwayInput" 
-              placeholder="Ask Oogway anything about real estate investing..."
+              placeholder="How do I start real estate investing?"
               class="oogway-input"
+              readonly
             >
             <button type="button" class="oogway-submit" id="oogwaySubmit">Ask</button>
-          </div>
-          <div class="oogway-response" id="oogwayResponse" style="display: none;">
-            <p class="response-text"></p>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Oogway Email Modal -->
+  <div class="oogway-modal" id="oogwayModal" style="display: none;">
+    <div class="oogway-modal-content">
+      <div class="oogway-modal-header">
+        <h3 class="modal-title">Get Your Investment Answer</h3>
+        <button class="modal-close" id="oogwayModalClose">&times;</button>
+      </div>
+      <form class="oogway-modal-form" id="oogwayModalForm" novalidate>
+        <p class="modal-description">Enter your email to receive personalized investment insights from Oogway.</p>
+        <div class="modal-form-group">
+          <input 
+            type="email" 
+            id="oogwayEmail" 
+            name="email" 
+            placeholder="Your email address" 
+            required 
+            class="modal-email-input"
+          >
+          <div class="error-message" id="oogway-email-error"></div>
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn btn-primary">Get Answer</button>
+          <button type="button" class="btn btn-secondary" id="oogwayModalCancel">Cancel</button>
+        </div>
+        <p class="modal-disclaimer">We'll send you the answer plus exclusive investment tips.</p>
+      </form>
+    </div>
+  </div>
 
   <!-- Blog Section -->
   <section class="blog-section">

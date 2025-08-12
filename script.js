@@ -205,12 +205,10 @@ const prompts = [
 ];
 
 function cyclePrompts() {
-  const promptElements = document.querySelectorAll('.prompt-text');
-  
-  if (promptElements.length > 0) {
-    promptElements[currentPromptIndex].classList.remove('active');
+  const oogwayInput = document.getElementById('oogwayInput');
+  if (oogwayInput) {
+    oogwayInput.placeholder = prompts[currentPromptIndex];
     currentPromptIndex = (currentPromptIndex + 1) % prompts.length;
-    promptElements[currentPromptIndex].classList.add('active');
   }
 }
 
@@ -257,32 +255,80 @@ document.addEventListener('DOMContentLoaded', function() {
   // Ask Oogway functionality
   const oogwaySubmit = document.getElementById('oogwaySubmit');
   const oogwayInput = document.getElementById('oogwayInput');
-  const oogwayResponse = document.getElementById('oogwayResponse');
+  const oogwayModal = document.getElementById('oogwayModal');
+  const oogwayModalClose = document.getElementById('oogwayModalClose');
+  const oogwayModalCancel = document.getElementById('oogwayModalCancel');
+  const oogwayModalForm = document.getElementById('oogwayModalForm');
 
-  if (oogwaySubmit && oogwayInput && oogwayResponse) {
+  if (oogwaySubmit && oogwayModal) {
+    // Show modal when Ask button is clicked
     oogwaySubmit.addEventListener('click', function() {
-      const question = oogwayInput.value.trim();
-      
-      if (question) {
+      oogwayModal.style.display = 'flex';
+    });
+
+    // Close modal handlers
+    if (oogwayModalClose) {
+      oogwayModalClose.addEventListener('click', function() {
+        oogwayModal.style.display = 'none';
+      });
+    }
+
+    if (oogwayModalCancel) {
+      oogwayModalCancel.addEventListener('click', function() {
+        oogwayModal.style.display = 'none';
+      });
+    }
+
+    // Close modal when clicking outside
+    oogwayModal.addEventListener('click', function(e) {
+      if (e.target === oogwayModal) {
+        oogwayModal.style.display = 'none';
+      }
+    });
+
+    // Handle modal form submission
+    if (oogwayModalForm) {
+      oogwayModalForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailInput = document.getElementById('oogwayEmail');
+        const email = emailInput.value.trim();
+        
+        // Hide previous errors
+        hideError('oogwayEmail', 'oogway-email-error');
+        
+        if (!email) {
+          showError('oogwayEmail', 'oogway-email-error', 'Please enter your email address');
+          return;
+        }
+        
+        if (!validateEmail(email)) {
+          showError('oogwayEmail', 'oogway-email-error', 'Please enter a valid email address');
+          return;
+        }
+        
+        // Success - show random response and close modal
         const randomResponse = oogwayResponses[Math.floor(Math.random() * oogwayResponses.length)];
-        oogwayResponse.querySelector('.response-text').textContent = randomResponse;
-        oogwayResponse.style.display = 'block';
-        oogwayInput.value = '';
-      }
-    });
+        alert(`Oogway says: "${randomResponse}"\n\nWe've also sent more detailed insights to ${email}.`);
+        
+        oogwayModalForm.reset();
+        oogwayModal.style.display = 'none';
+      });
 
-    oogwayInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-        oogwaySubmit.click();
+      // Real-time email validation for modal
+      const oogwayEmailInput = document.getElementById('oogwayEmail');
+      if (oogwayEmailInput) {
+        oogwayEmailInput.addEventListener('input', function() {
+          hideError('oogwayEmail', 'oogway-email-error');
+        });
       }
-    });
+    }
+  }
 
-    // Click on cycling prompts to use them
-    document.addEventListener('click', function(e) {
-      if (e.target.classList.contains('prompt-text')) {
-        oogwayInput.value = e.target.textContent;
-        oogwayInput.focus();
-      }
+  // Make input clickable to show modal
+  if (oogwayInput) {
+    oogwayInput.addEventListener('click', function() {
+      oogwayModal.style.display = 'flex';
     });
   }
 
