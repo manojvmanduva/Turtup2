@@ -237,7 +237,7 @@ function loadGoogleFont(fontFamily) {
 
   // Create and append font link
   const link = document.createElement('link');
-  link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(' ', '+'):wght@400;500;600;700&display=swap`;
+  link.href = `https://fonts.googleapis.com/css2?family=${fontFamily.replace(' ', '+')}:wght@400;500;600;700&display=swap`;
   link.rel = 'stylesheet';
   link.setAttribute('data-font', fontFamily);
   document.head.appendChild(link);
