@@ -165,6 +165,69 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 });
 
+// Testimonials Carousel
+let currentTestimonialIndex = 0;
+const totalTestimonials = 3;
+
+function showTestimonial(index) {
+  const track = document.getElementById('testimonialTrack');
+  const dots = document.querySelectorAll('.dot');
+  
+  if (track) {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  }
+}
+
+function currentTestimonial(index) {
+  currentTestimonialIndex = index - 1;
+  showTestimonial(currentTestimonialIndex);
+}
+
+function nextTestimonial() {
+  currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+  showTestimonial(currentTestimonialIndex);
+}
+
+// Auto-advance testimonials
+setInterval(nextTestimonial, 5000);
+
+// Cycling prompts for Ask Oogway
+let currentPromptIndex = 0;
+const prompts = [
+  "How do I start real estate investing?",
+  "What's the best ROI strategy?",
+  "Should I invest in rental properties?",
+  "How to diversify my portfolio?"
+];
+
+function cyclePrompts() {
+  const promptElements = document.querySelectorAll('.prompt-text');
+  
+  if (promptElements.length > 0) {
+    promptElements[currentPromptIndex].classList.remove('active');
+    currentPromptIndex = (currentPromptIndex + 1) % prompts.length;
+    promptElements[currentPromptIndex].classList.add('active');
+  }
+}
+
+// Cycle prompts every 3 seconds
+setInterval(cyclePrompts, 3000);
+
+// Ask Oogway responses
+const oogwayResponses = [
+  "Real estate investing requires patience and wisdom, young investor. Start with education, then take small steps.",
+  "The best ROI strategy combines careful market research with understanding your risk tolerance. Diversification is key.",
+  "Rental properties can provide steady income, but remember: location, location, location matters most.",
+  "Diversify across different property types and markets. Don't put all your eggs in one basket.",
+  "Cash flow is the river that feeds your wealth tree. Always analyze the numbers carefully.",
+  "The best time to invest in real estate was yesterday. The second best time is now, with proper preparation.",
+  "Knowledge is your greatest asset. Study the market before investing your money."
+];
+
 // Add intersection observer for animations
 const observerOptions = {
   threshold: 0.1,
@@ -182,12 +245,54 @@ const observer = new IntersectionObserver(function(entries) {
 
 // Observe elements for animation
 document.addEventListener('DOMContentLoaded', function() {
-  const animateElements = document.querySelectorAll('.feature-card, .property-card');
+  const animateElements = document.querySelectorAll('.feature-card, .property-card, .testimonial-card, .blog-card');
   
   animateElements.forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(30px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(el);
+  });
+
+  // Ask Oogway functionality
+  const oogwaySubmit = document.getElementById('oogwaySubmit');
+  const oogwayInput = document.getElementById('oogwayInput');
+  const oogwayResponse = document.getElementById('oogwayResponse');
+
+  if (oogwaySubmit && oogwayInput && oogwayResponse) {
+    oogwaySubmit.addEventListener('click', function() {
+      const question = oogwayInput.value.trim();
+      
+      if (question) {
+        const randomResponse = oogwayResponses[Math.floor(Math.random() * oogwayResponses.length)];
+        oogwayResponse.querySelector('.response-text').textContent = randomResponse;
+        oogwayResponse.style.display = 'block';
+        oogwayInput.value = '';
+      }
+    });
+
+    oogwayInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        oogwaySubmit.click();
+      }
+    });
+
+    // Click on cycling prompts to use them
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('prompt-text')) {
+        oogwayInput.value = e.target.textContent;
+        oogwayInput.focus();
+      }
+    });
+  }
+
+  // Blog card interactions
+  document.querySelectorAll('.blog-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      if (!e.target.classList.contains('blog-read-more')) {
+        const title = this.querySelector('.blog-title').textContent;
+        alert(`Opening article: "${title}". This would navigate to the full blog post.`);
+      }
+    });
   });
 });
