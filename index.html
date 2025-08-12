@@ -36,8 +36,32 @@
             We handle everything from acquisition to property management, so you can focus on growing your wealth.
           </p>
           <div class="hero-buttons">
-            <button class="btn btn-primary">Get Started</button>
+            <button class="btn btn-primary" id="get-started-btn">Get Started</button>
             <button class="btn btn-secondary">View Properties</button>
+          </div>
+          
+          <!-- Email Collection Form -->
+          <div class="email-form-container" id="email-form" style="display: none;">
+            <form class="email-form" id="investorForm" novalidate>
+              <h3 class="form-title">Start Your Investment Journey</h3>
+              <p class="form-description">Enter your email to receive exclusive property deals and investment insights.</p>
+              <div class="form-group">
+                <input 
+                  type="email" 
+                  id="investorEmail" 
+                  name="email" 
+                  placeholder="Enter your email address" 
+                  required 
+                  class="email-input"
+                >
+                <div class="error-message" id="email-error"></div>
+              </div>
+              <div class="form-buttons">
+                <button type="submit" class="btn btn-primary">Join Turtup</button>
+                <button type="button" class="btn btn-secondary" id="cancel-form">Cancel</button>
+              </div>
+              <p class="form-disclaimer">We respect your privacy. Unsubscribe at any time.</p>
+            </form>
           </div>
           <div class="hero-stats">
             <div class="stat">
@@ -123,6 +147,30 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Build Your Real Estate Portfolio?</h2>
+        <p class="cta-description">Join thousands of investors who trust Turtup with their real estate investments.</p>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <div class="cta-form-group">
+            <input 
+              type="email" 
+              id="ctaEmail" 
+              name="email" 
+              placeholder="Your email address" 
+              required 
+              class="cta-email-input"
+            >
+            <button type="submit" class="btn btn-primary cta-submit">Get Started Today</button>
+          </div>
+          <div class="error-message" id="cta-email-error"></div>
+        </form>
       </div>
     </div>
   </section>

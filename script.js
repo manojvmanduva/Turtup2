@@ -25,14 +25,47 @@ window.addEventListener('scroll', function() {
   }
 });
 
+// Email validation function
+function validateEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+// Show error message
+function showError(inputId, errorId, message) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  input.classList.add('invalid');
+  error.textContent = message;
+  error.classList.add('show');
+}
+
+// Hide error message
+function hideError(inputId, errorId) {
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  input.classList.remove('invalid');
+  error.classList.remove('show');
+}
+
+// Handle form submission success
+function handleFormSuccess(email, formType) {
+  alert(`Thank you! We've received your email: ${email}. You'll hear from us soon with exclusive investment opportunities.`);
+}
+
 // Add click handlers to buttons
 document.addEventListener('DOMContentLoaded', function() {
-  const primaryBtn = document.querySelector('.btn-primary');
+  const getStartedBtn = document.getElementById('get-started-btn');
   const secondaryBtn = document.querySelector('.btn-secondary');
   
-  if (primaryBtn) {
-    primaryBtn.addEventListener('click', function() {
-      alert('Welcome to Turtup! Contact us to get started with your investment journey.');
+  if (getStartedBtn) {
+    getStartedBtn.addEventListener('click', function() {
+      const emailForm = document.getElementById('email-form');
+      emailForm.style.display = emailForm.style.display === 'none' ? 'block' : 'none';
+      
+      if (emailForm.style.display === 'block') {
+        emailForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     });
   }
   
@@ -51,6 +84,84 @@ document.addEventListener('DOMContentLoaded', function() {
       const location = this.querySelector('.property-location').textContent;
       alert(`Interested in ${title} in ${location}? Contact us for more details!`);
     });
+  });
+
+  // Cancel form button
+  const cancelFormBtn = document.getElementById('cancel-form');
+  if (cancelFormBtn) {
+    cancelFormBtn.addEventListener('click', function() {
+      document.getElementById('email-form').style.display = 'none';
+    });
+  }
+
+  // Hero email form submission
+  const investorForm = document.getElementById('investorForm');
+  if (investorForm) {
+    investorForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const emailInput = document.getElementById('investorEmail');
+      const email = emailInput.value.trim();
+      
+      // Hide previous errors
+      hideError('investorEmail', 'email-error');
+      
+      if (!email) {
+        showError('investorEmail', 'email-error', 'Please enter your email address');
+        return;
+      }
+      
+      if (!validateEmail(email)) {
+        showError('investorEmail', 'email-error', 'Please enter a valid email address');
+        return;
+      }
+      
+      // Success
+      handleFormSuccess(email, 'hero');
+      investorForm.reset();
+      document.getElementById('email-form').style.display = 'none';
+    });
+  }
+
+  // CTA form submission
+  const ctaForm = document.getElementById('ctaForm');
+  if (ctaForm) {
+    ctaForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const emailInput = document.getElementById('ctaEmail');
+      const email = emailInput.value.trim();
+      
+      // Hide previous errors
+      hideError('ctaEmail', 'cta-email-error');
+      
+      if (!email) {
+        showError('ctaEmail', 'cta-email-error', 'Please enter your email address');
+        return;
+      }
+      
+      if (!validateEmail(email)) {
+        showError('ctaEmail', 'cta-email-error', 'Please enter a valid email address');
+        return;
+      }
+      
+      // Success
+      handleFormSuccess(email, 'cta');
+      ctaForm.reset();
+    });
+  }
+
+  // Real-time email validation
+  const emailInputs = ['investorEmail', 'ctaEmail'];
+  const errorIds = ['email-error', 'cta-email-error'];
+  
+  emailInputs.forEach((inputId, index) => {
+    const input = document.getElementById(inputId);
+    if (input) {
+      input.addEventListener('input', function() {
+        hideError(inputId, errorIds[index]);
+      });
+    }
   });
 });
 
