@@ -11,7 +11,7 @@ html {
   scroll-behavior: smooth;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 body {
   font-family: 'Montserrat', sans-serif;
@@ -57,7 +57,7 @@ body {
 }
 
 .company-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.8rem;
   font-weight: 700;
   color: #2f2f2f;
@@ -94,7 +94,7 @@ body {
 }
 
 .hero-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 3rem;
   font-weight: 700;
   color: #2f2f2f;
@@ -159,7 +159,7 @@ body {
 }
 
 .stat-number {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 2rem;
   font-weight: 700;
   color: #ffd700;
@@ -189,7 +189,7 @@ body {
 }
 
 .section-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
   color: #2f2f2f;
@@ -221,7 +221,7 @@ body {
 }
 
 .feature-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.5rem;
   font-weight: 600;
   color: #2f2f2f;
@@ -268,7 +268,7 @@ body {
 }
 
 .property-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.3rem;
   font-weight: 600;
   color: #2f2f2f;
@@ -287,7 +287,7 @@ body {
 }
 
 .property-price {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: #2f2f2f;
@@ -313,7 +313,7 @@ body {
 }
 
 .form-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.8rem;
   font-weight: 700;
   color: #2f2f2f;
@@ -419,7 +419,7 @@ body {
 }
 
 .author-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.1rem;
   font-weight: 600;
   color: #2f2f2f;
@@ -473,7 +473,7 @@ body {
 }
 
 .oogway-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 2rem;
   font-weight: 700;
   color: #2f2f2f;
@@ -558,7 +558,7 @@ body {
 }
 
 .modal-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.8rem;
   font-weight: 700;
   color: #2f2f2f;
@@ -685,7 +685,7 @@ body {
 }
 
 .blog-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.3rem;
   font-weight: 600;
   color: #2f2f2f;
@@ -724,7 +724,7 @@ body {
 }
 
 .cta-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
