@@ -17,11 +17,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 window.addEventListener('scroll', function() {
   const header = document.querySelector('.header');
   if (window.scrollY > 100) {
-    header.style.background = 'rgba(248, 241, 233, 0.98)';
-    header.style.backdropFilter = 'blur(15px)';
-  } else {
-    header.style.background = 'rgba(248, 241, 233, 0.95)';
+    header.style.background = 'rgba(255, 255, 255, 0.95)';
     header.style.backdropFilter = 'blur(10px)';
+  } else {
+    header.style.background = '#fff';
+    header.style.backdropFilter = 'none';
   }
 });
 
@@ -35,27 +35,196 @@ function validateEmail(email) {
 function showError(inputId, errorId, message) {
   const input = document.getElementById(inputId);
   const error = document.getElementById(errorId);
-  if (input && error) {
-    input.classList.add('invalid');
-    error.textContent = message;
-    error.classList.add('show');
-  }
+  input.classList.add('invalid');
+  error.textContent = message;
+  error.classList.add('show');
 }
 
 // Hide error message
 function hideError(inputId, errorId) {
   const input = document.getElementById(inputId);
   const error = document.getElementById(errorId);
-  if (input && error) {
-    input.classList.remove('invalid');
-    error.classList.remove('show');
-  }
+  input.classList.remove('invalid');
+  error.classList.remove('show');
 }
 
 // Handle form submission success
 function handleFormSuccess(email, formType) {
   alert(`Thank you! We've received your email: ${email}. You'll hear from us soon with exclusive investment opportunities.`);
 }
+
+// Add click handlers to buttons
+document.addEventListener('DOMContentLoaded', function() {
+  const getStartedBtn = document.getElementById('get-started-btn');
+  const secondaryBtn = document.querySelector('.btn-secondary');
+  
+  if (getStartedBtn) {
+    getStartedBtn.addEventListener('click', function() {
+      const emailForm = document.getElementById('email-form');
+      emailForm.style.display = emailForm.style.display === 'none' ? 'block' : 'none';
+      
+      if (emailForm.style.display === 'block') {
+        emailForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+  
+  if (secondaryBtn) {
+    secondaryBtn.addEventListener('click', function() {
+      document.querySelector('#properties').scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  }
+  
+  // Add click handlers to property cards
+  document.querySelectorAll('.property-card').forEach(card => {
+    card.addEventListener('click', function() {
+      const title = this.querySelector('.property-title').textContent;
+      const location = this.querySelector('.property-location').textContent;
+      alert(`Interested in ${title} in ${location}? Contact us for more details!`);
+    });
+  });
+
+  // Cancel form button
+  const cancelFormBtn = document.getElementById('cancel-form');
+  if (cancelFormBtn) {
+    cancelFormBtn.addEventListener('click', function() {
+      document.getElementById('email-form').style.display = 'none';
+    });
+  }
+
+  // Hero email form submission
+  const investorForm = document.getElementById('investorForm');
+  if (investorForm) {
+    investorForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const emailInput = document.getElementById('investorEmail');
+      const email = emailInput.value.trim();
+      
+      // Hide previous errors
+      hideError('investorEmail', 'email-error');
+      
+      if (!email) {
+        showError('investorEmail', 'email-error', 'Please enter your email address');
+        return;
+      }
+      
+      if (!validateEmail(email)) {
+        showError('investorEmail', 'email-error', 'Please enter a valid email address');
+        return;
+      }
+      
+      // Success
+      handleFormSuccess(email, 'hero');
+      investorForm.reset();
+      document.getElementById('email-form').style.display = 'none';
+    });
+  }
+
+  // CTA form submission
+  const ctaForm = document.getElementById('ctaForm');
+  if (ctaForm) {
+    ctaForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const emailInput = document.getElementById('ctaEmail');
+      const email = emailInput.value.trim();
+      
+      // Hide previous errors
+      hideError('ctaEmail', 'cta-email-error');
+      
+      if (!email) {
+        showError('ctaEmail', 'cta-email-error', 'Please enter your email address');
+        return;
+      }
+      
+      if (!validateEmail(email)) {
+        showError('ctaEmail', 'cta-email-error', 'Please enter a valid email address');
+        return;
+      }
+      
+      // Success
+      handleFormSuccess(email, 'cta');
+      ctaForm.reset();
+    });
+  }
+
+  // Real-time email validation
+  const emailInputs = ['investorEmail', 'ctaEmail'];
+  const errorIds = ['email-error', 'cta-email-error'];
+  
+  emailInputs.forEach((inputId, index) => {
+    const input = document.getElementById(inputId);
+    if (input) {
+      input.addEventListener('input', function() {
+        hideError(inputId, errorIds[index]);
+      });
+    }
+  });
+});
+
+// Testimonials Carousel
+let currentTestimonialIndex = 0;
+const totalTestimonials = 3;
+
+function showTestimonial(index) {
+  const track = document.getElementById('testimonialTrack');
+  const dots = document.querySelectorAll('.dot');
+  
+  if (track) {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  }
+}
+
+function currentTestimonial(index) {
+  currentTestimonialIndex = index - 1;
+  showTestimonial(currentTestimonialIndex);
+}
+
+function nextTestimonial() {
+  currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+  showTestimonial(currentTestimonialIndex);
+}
+
+// Auto-advance testimonials
+setInterval(nextTestimonial, 5000);
+
+// Cycling prompts for Ask Oogway
+let currentPromptIndex = 0;
+const prompts = [
+  "How do I start real estate investing?",
+  "What's the best ROI strategy?",
+  "Should I invest in rental properties?",
+  "How to diversify my portfolio?"
+];
+
+function cyclePrompts() {
+  const oogwayInput = document.getElementById('oogwayInput');
+  if (oogwayInput) {
+    oogwayInput.placeholder = prompts[currentPromptIndex];
+    currentPromptIndex = (currentPromptIndex + 1) % prompts.length;
+  }
+}
+
+// Cycle prompts every 3 seconds
+setInterval(cyclePrompts, 3000);
+
+// Ask Oogway responses
+const oogwayResponses = [
+  "Real estate investing requires patience and wisdom, young investor. Start with education, then take small steps.",
+  "The best ROI strategy combines careful market research with understanding your risk tolerance. Diversification is key.",
+  "Rental properties can provide steady income, but remember: location, location, location matters most.",
+  "Diversify across different property types and markets. Don't put all your eggs in one basket.",
+  "Cash flow is the river that feeds your wealth tree. Always analyze the numbers carefully.",
+  "The best time to invest in real estate was yesterday. The second best time is now, with proper preparation.",
+  "Knowledge is your greatest asset. Study the market before investing your money."
+];
 
 // Font Selector Functionality
 let originalFont = 'Montserrat';
@@ -99,7 +268,7 @@ function applyFont(fontFamily) {
 }
 
 function applyHeadingFont(fontFamily) {
-  const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .feature-title, .property-title, .testimonials-title, .form-card-title, .company-name, .font-selector-title');
+  const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6, .hero-title, .section-title, .feature-title, .property-title, .blog-title, .cta-title, .oogway-title, .modal-title, .form-title, .company-name, .font-selector-title');
   headings.forEach(heading => {
     heading.style.fontFamily = `'${fontFamily}', serif`;
   });
@@ -139,10 +308,9 @@ const observer = new IntersectionObserver(function(entries) {
   });
 }, observerOptions);
 
-// Main DOMContentLoaded event
+// Observe elements for animation
 document.addEventListener('DOMContentLoaded', function() {
-  // Animate elements on scroll
-  const animateElements = document.querySelectorAll('.property-card, .testimonial-card, .app-mockup');
+  const animateElements = document.querySelectorAll('.feature-card, .property-card, .testimonial-card, .blog-card');
   
   animateElements.forEach(el => {
     el.style.opacity = '0';
@@ -151,67 +319,93 @@ document.addEventListener('DOMContentLoaded', function() {
     observer.observe(el);
   });
 
-  // Hero form submission
-  const heroForm = document.getElementById('heroForm');
-  if (heroForm) {
-    heroForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const emailInput = document.getElementById('heroEmail');
-      const email = emailInput.value.trim();
-      
-      // Hide previous errors
-      hideError('heroEmail', 'hero-form-error');
-      
-      if (!email) {
-        showError('heroEmail', 'hero-form-error', 'Please enter your email address');
-        return;
-      }
-      
-      if (!validateEmail(email)) {
-        showError('heroEmail', 'hero-form-error', 'Please enter a valid email address');
-        return;
-      }
-      
-      // Success
-      handleFormSuccess(email, 'hero');
-      heroForm.reset();
+  // Ask Oogway functionality
+  const oogwaySubmit = document.getElementById('oogwaySubmit');
+  const oogwayInput = document.getElementById('oogwayInput');
+  const oogwayModal = document.getElementById('oogwayModal');
+  const oogwayModalClose = document.getElementById('oogwayModalClose');
+  const oogwayModalCancel = document.getElementById('oogwayModalCancel');
+  const oogwayModalForm = document.getElementById('oogwayModalForm');
+
+  if (oogwaySubmit && oogwayModal) {
+    // Show modal when Ask button is clicked
+    oogwaySubmit.addEventListener('click', function() {
+      oogwayModal.style.display = 'flex';
     });
 
-    // Real-time email validation
-    const heroEmailInput = document.getElementById('heroEmail');
-    if (heroEmailInput) {
-      heroEmailInput.addEventListener('input', function() {
-        hideError('heroEmail', 'hero-form-error');
+    // Close modal handlers
+    if (oogwayModalClose) {
+      oogwayModalClose.addEventListener('click', function() {
+        oogwayModal.style.display = 'none';
       });
+    }
+
+    if (oogwayModalCancel) {
+      oogwayModalCancel.addEventListener('click', function() {
+        oogwayModal.style.display = 'none';
+      });
+    }
+
+    // Close modal when clicking outside
+    oogwayModal.addEventListener('click', function(e) {
+      if (e.target === oogwayModal) {
+        oogwayModal.style.display = 'none';
+      }
+    });
+
+    // Handle modal form submission
+    if (oogwayModalForm) {
+      oogwayModalForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailInput = document.getElementById('oogwayEmail');
+        const email = emailInput.value.trim();
+        
+        // Hide previous errors
+        hideError('oogwayEmail', 'oogway-email-error');
+        
+        if (!email) {
+          showError('oogwayEmail', 'oogway-email-error', 'Please enter your email address');
+          return;
+        }
+        
+        if (!validateEmail(email)) {
+          showError('oogwayEmail', 'oogway-email-error', 'Please enter a valid email address');
+          return;
+        }
+        
+        // Success - show random response and close modal
+        const randomResponse = oogwayResponses[Math.floor(Math.random() * oogwayResponses.length)];
+        alert(`Oogway says: "${randomResponse}"\n\nWe've also sent more detailed insights to ${email}.`);
+        
+        oogwayModalForm.reset();
+        oogwayModal.style.display = 'none';
+      });
+
+      // Real-time email validation for modal
+      const oogwayEmailInput = document.getElementById('oogwayEmail');
+      if (oogwayEmailInput) {
+        oogwayEmailInput.addEventListener('input', function() {
+          hideError('oogwayEmail', 'oogway-email-error');
+        });
+      }
     }
   }
 
-  // Get Started button
-  const getStartedBtn = document.getElementById('get-started-btn');
-  if (getStartedBtn) {
-    getStartedBtn.addEventListener('click', function() {
-      const heroForm = document.querySelector('.hero-form-card');
-      if (heroForm) {
-        heroForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
-        // Highlight the form
-        heroForm.style.transform = 'scale(1.02)';
-        heroForm.style.transition = 'transform 0.3s ease';
-        
-        setTimeout(() => {
-          heroForm.style.transform = 'scale(1)';
-        }, 600);
-      }
+  // Make input clickable to show modal
+  if (oogwayInput) {
+    oogwayInput.addEventListener('click', function() {
+      oogwayModal.style.display = 'flex';
     });
   }
 
-  // Property card interactions
-  document.querySelectorAll('.property-card').forEach(card => {
-    card.addEventListener('click', function() {
-      const title = this.querySelector('.property-title').textContent;
-      const location = this.querySelector('.property-location').textContent;
-      alert(`Interested in ${title} in ${location}? Contact us for more details!`);
+  // Blog card interactions
+  document.querySelectorAll('.blog-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      if (!e.target.classList.contains('blog-read-more')) {
+        const title = this.querySelector('.blog-title').textContent;
+        alert(`Opening article: "${title}". This would navigate to the full blog post.`);
+      }
     });
   });
 
@@ -269,16 +463,5 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (resetFontBtn) {
     resetFontBtn.addEventListener('click', resetFont);
-  }
-
-  // Testimonials auto-scroll
-  const testimonialsFeed = document.querySelector('.testimonials-feed');
-  if (testimonialsFeed) {
-    setInterval(() => {
-      testimonialsFeed.scrollTop += 1;
-      if (testimonialsFeed.scrollTop >= testimonialsFeed.scrollHeight - testimonialsFeed.clientHeight) {
-        testimonialsFeed.scrollTop = 0;
-      }
-    }, 50);
   }
 });

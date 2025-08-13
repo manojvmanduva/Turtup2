@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Turtup - Turnkey Home Investment</title>
   <link href="style.css" rel="stylesheet" type="text/css" />
+  
 </head>
 <body>
   <!-- Header -->
@@ -18,7 +20,6 @@
         <nav class="nav-menu">
           <a href="#why-turtup" class="nav-link">Why Turtup</a>
           <a href="#properties" class="nav-link">Properties</a>
-          <a href="#testimonials" class="nav-link">Reviews</a>
         </nav>
       </div>
     </div>
@@ -29,186 +30,91 @@
     <div class="container">
       <div class="hero-content">
         <div class="hero-text">
-          <h2 class="hero-title">Let Turtup do the Real Estate Investment Sh*t you didn't sign up for</h2>
+          <h2 class="hero-title">Turnkey Real Estate Investment Made Simple</h2>
           <p class="hero-description">
-            Turtup automates your entire home buying journey: finding the right market, handling all paperwork, managing tenants, and ensuring steady cash flow - so you can focus on building wealth.
+            Discover premium investment properties that generate passive income from day one. 
+            We handle everything from acquisition to property management, so you can focus on growing your wealth.
           </p>
           <div class="hero-buttons">
-            <button class="btn btn-primary" id="get-started-btn">Start Investing</button>
+            <button class="btn btn-primary" id="get-started-btn">Get Started</button>
             <button class="btn btn-secondary">View Properties</button>
           </div>
+          
+          <!-- Email Collection Form -->
+          <div class="email-form-container" id="email-form" style="display: none;">
+            <form class="email-form" id="investorForm" novalidate>
+              <h3 class="form-title">Start Your Investment Journey</h3>
+              <p class="form-description">Enter your email to receive exclusive property deals and investment insights.</p>
+              <div class="form-group">
+                <input 
+                  type="email" 
+                  id="investorEmail" 
+                  name="email" 
+                  placeholder="Enter your email address" 
+                  required 
+                  class="email-input"
+                >
+                <div class="error-message" id="email-error"></div>
+              </div>
+              <div class="form-buttons">
+                <button type="submit" class="btn btn-primary">Join Turtup</button>
+                <button type="button" class="btn btn-secondary" id="cancel-form">Cancel</button>
+              </div>
+              <p class="form-disclaimer">We respect your privacy. Unsubscribe at any time.</p>
+            </form>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-number">500+</span>
+              <span class="stat-label">Properties Managed</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">12%</span>
+              <span class="stat-label">Average ROI</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">1000+</span>
+              <span class="stat-label">Happy Investors</span>
+            </div>
+          </div>
         </div>
-
-        <!-- Hero Form Card -->
-        <div class="hero-form-card">
-          <h3 class="form-card-title">Fill your CRM with voices you didn't have to write.</h3>
-          <form class="hero-form" id="heroForm" novalidate>
-            <div class="form-row">
-              <input type="text" placeholder="First Name*" required class="form-input">
-              <input type="text" placeholder="Last Name*" required class="form-input">
-            </div>
-            <div class="form-row">
-              <input type="email" placeholder="Email Address*" required class="form-input" id="heroEmail">
-              <input type="tel" placeholder="Phone Number*" required class="form-input">
-            </div>
-            <div class="form-row single">
-              <select class="form-select" required>
-                <option value="">Investment Budget</option>
-                <option value="100k-250k">$100k - $250k</option>
-                <option value="250k-500k">$250k - $500k</option>
-                <option value="500k-1m">$500k - $1M</option>
-                <option value="1m+">$1M+</option>
-              </select>
-            </div>
-            <div class="checkbox-row">
-              <label class="checkbox-label">
-                <input type="checkbox" class="checkbox">
-                <span class="checkmark"></span>
-                <span class="checkbox-text">Subscribe standard</span>
-              </label>
-            </div>
-            <button type="submit" class="btn btn-form-primary">Request a Free Analysis</button>
-            <div class="error-message" id="hero-form-error"></div>
-          </form>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Beautiful independent house for investment" class="house-image">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Feature Section 1 -->
-  <section class="feature-section">
+  <!-- Why Turtup Section -->
+  <section id="why-turtup" class="why-section">
     <div class="container">
-      <div class="feature-content">
-        <div class="feature-images">
-          <div class="app-mockup primary">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Turtup Dashboard" class="mockup-img">
-            <div class="app-badge">New Feature</div>
-          </div>
-          <div class="app-mockup secondary">
-            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Property Analysis" class="mockup-img">
-          </div>
+      <h2 class="section-title">Why Choose Turtup?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 class="feature-title">Turnkey Solutions</h3>
+          <p class="feature-description">Complete end-to-end service from property selection to ongoing management.</p>
         </div>
-        <div class="feature-text">
-          <h3 class="feature-title">Spending 30 minutes to explore before every call?</h3>
-          <p class="feature-description">
-            Hunting places you like a Dora or Goof in CQ episodes. It requires to be your prospect recently moved building, Xqpy their kids are in Xqpy. The thing called a business requirement. Chances are they won't be able to say them around the CCQ's terms or day-lines.
-          </p>
-          <p class="feature-description">
-            <strong>You walk into every meeting knowing what matters to them, not guessing.</strong>
-          </p>
-          <button class="btn btn-secondary">Start 14-day trial</button>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3 class="feature-title">Proven Returns</h3>
+          <p class="feature-description">Track record of delivering consistent rental income and property appreciation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3 class="feature-title">Risk Management</h3>
+          <p class="feature-description">Comprehensive insurance and tenant screening to protect your investment.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Feature Section 2 -->
-  <section class="feature-section reverse">
+  <!-- Properties Section -->
+  <section id="properties" class="properties-section">
     <div class="container">
-      <div class="feature-content">
-        <div class="feature-text">
-          <h3 class="feature-title">Ever forget what they just said on the call while they're still talking?</h3>
-          <p class="feature-description">
-            Every meeting you join, can instantly capture the different, key phrases. Everything that's happening. That's your dream via email, text, by email, into your CRM, and onto your to-do list, making sure it happens so you can stay on top.
-          </p>
-          <p class="feature-description">
-            <strong>No more hit or conversation. Nevara automates the rest.</strong>
-          </p>
-          <button class="btn btn-secondary">Start 14-day trial</button>
-        </div>
-        <div class="feature-images">
-          <div class="app-mockup large">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Call Recording Interface" class="mockup-img">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section id="testimonials" class="testimonials-section-new">
-    <div class="container">
-      <div class="testimonials-content">
-        <div class="testimonials-text">
-          <h3 class="testimonials-title">Done with the call. Now what?</h3>
-          <p class="testimonials-description">
-            Nevara writes the follow-ups, updates your CRM, and drafts a personal summary with next steps because we know exactly what mattered to the buyer, not just what you said.
-          </p>
-          <p class="testimonials-subtitle">You have the call. Nevara finishes the work.</p>
-          <button class="btn btn-secondary">Get started for free</button>
-        </div>
-        <div class="testimonials-feed">
-          <div class="testimonial-card new">
-            <div class="rating">⭐⭐⭐⭐⭐</div>
-            <p class="testimonial-text">"I can't wait to try this again. This made me feel like I understood"</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&q=80" alt="Profile" class="author-avatar">
-              <div class="author-info">
-                <div class="author-name">@jamie_jackson</div>
-                <div class="author-title">Property Investor</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card new">
-            <div class="rating">⭐⭐⭐⭐⭐</div>
-            <p class="testimonial-text">"Turtup's ROI are off extremely impressive. How: close- They"</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&q=80" alt="Profile" class="author-avatar">
-              <div class="author-info">
-                <div class="author-name">@alex_investor</div>
-                <div class="author-title">Real Estate Professional</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card new featured">
-            <div class="rating">⭐⭐⭐⭐⭐</div>
-            <p class="testimonial-text">"Finally, an AI that can pick up on intent. This tool is better than any assistant!"</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1494790108755-2616b612b77c?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&q=80" alt="Profile" class="author-avatar">
-              <div class="author-info">
-                <div class="author-name">Sarah Johnson</div>
-                <div class="author-title">Tech Executive & Investor</div>
-              </div>
-            </div>
-            <div class="featured-badge">⭐ Featured</div>
-          </div>
-
-          <div class="testimonial-card new">
-            <div class="rating">⭐⭐⭐⭐⭐</div>
-            <p class="testimonial-text">"Using Turtup felt natural and collaborative. The process should and will help teams get aligned."</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&q=80" alt="Profile" class="author-avatar">
-              <div class="author-info">
-                <div class="author-name">@real_michael</div>
-                <div class="author-title">Portfolio Manager</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card new">
-            <div class="rating">⭐⭐⭐⭐⭐</div>
-            <p class="testimonial-text">"Never spending..."</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&q=80" alt="Profile" class="author-avatar">
-              <div class="author-info">
-                <div class="author-name">@emma_portfolio</div>
-                <div class="author-title">Investment Advisor</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Properties Section (Updated) -->
-  <section id="properties" class="properties-section-new">
-    <div class="container">
-      <h2 class="section-title">Featured Investment Properties</h2>
+      <h2 class="section-title">Featured Properties</h2>
       <div class="properties-grid">
-        <div class="property-card new">
+        <div class="property-card">
           <img src="https://images.unsplash.com/photo-1605276373954-0c4a0dac5cc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern family home" class="property-image">
           <div class="property-info">
             <h3 class="property-title">Modern Family Home</h3>
@@ -219,7 +125,7 @@
             </div>
           </div>
         </div>
-        <div class="property-card new">
+        <div class="property-card">
           <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Contemporary townhouse" class="property-image">
           <div class="property-info">
             <h3 class="property-title">Contemporary Townhouse</h3>
@@ -230,7 +136,7 @@
             </div>
           </div>
         </div>
-        <div class="property-card new">
+        <div class="property-card">
           <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Suburban villa" class="property-image">
           <div class="property-info">
             <h3 class="property-title">Suburban Villa</h3>
@@ -245,24 +151,176 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer-new">
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
     <div class="container">
-      <div class="footer-content">
-        <div class="footer-links">
-          <a href="#" class="footer-link">📧</a>
-          <a href="#" class="footer-link">📱</a>
-          <a href="#" class="footer-link">🐦</a>
-          <a href="#" class="footer-link">💼</a>
-          <a href="#" class="footer-link">📺</a>
+      <h2 class="section-title">What Our Investors Say</h2>
+      <div class="testimonials-carousel">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p class="testimonial-text">"Turtup made real estate investing simple. I've earned 14% ROI in my first year with zero hassle."</p>
+              <div class="testimonial-author">
+                <div class="author-info">
+                  <h4 class="author-name">Sarah Johnson</h4>
+                  <p class="author-title">Tech Executive</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p class="testimonial-text">"The transparency and communication from Turtup is outstanding. I always know how my investments are performing."</p>
+              <div class="testimonial-author">
+                <div class="author-info">
+                  <h4 class="author-name">Michael Chen</h4>
+                  <p class="author-title">Financial Advisor</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <p class="testimonial-text">"Three properties, all cash flowing from day one. Turtup delivers exactly what they promise."</p>
+              <div class="testimonial-author">
+                <div class="author-info">
+                  <h4 class="author-name">Emily Rodriguez</h4>
+                  <p class="author-title">Small Business Owner</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="footer-text">
-          <p>Made with ❤️ in San Francisco, CA</p>
-          <p>© 2024 Turtup Inc. All rights reserved.</p>
+        <div class="carousel-dots">
+          <span class="dot active" onclick="currentTestimonial(1)"></span>
+          <span class="dot" onclick="currentTestimonial(2)"></span>
+          <span class="dot" onclick="currentTestimonial(3)"></span>
         </div>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- Ask Oogway AI Widget Section -->
+  <section class="oogway-section">
+    <div class="container">
+      <div class="oogway-widget">
+        <div class="oogway-header">
+          <h3 class="oogway-title">Ask Oogway 🐢</h3>
+          <p class="oogway-subtitle">Get wise investment advice</p>
+        </div>
+        <div class="oogway-content">
+          <div class="oogway-input-container">
+            <input 
+              type="text" 
+              id="oogwayInput" 
+              placeholder="How do I start real estate investing?"
+              class="oogway-input"
+              readonly
+            >
+            <button type="button" class="oogway-submit" id="oogwaySubmit">Ask</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oogway Email Modal -->
+  <div class="oogway-modal" id="oogwayModal" style="display: none;">
+    <div class="oogway-modal-content">
+      <div class="oogway-modal-header">
+        <h3 class="modal-title">Get Your Investment Answer</h3>
+        <button class="modal-close" id="oogwayModalClose">&times;</button>
+      </div>
+      <form class="oogway-modal-form" id="oogwayModalForm" novalidate>
+        <p class="modal-description">Enter your email to receive personalized investment insights from Oogway.</p>
+        <div class="modal-form-group">
+          <input 
+            type="email" 
+            id="oogwayEmail" 
+            name="email" 
+            placeholder="Your email address" 
+            required 
+            class="modal-email-input"
+          >
+          <div class="error-message" id="oogway-email-error"></div>
+        </div>
+        <div class="modal-buttons">
+          <button type="submit" class="btn btn-primary">Get Answer</button>
+          <button type="button" class="btn btn-secondary" id="oogwayModalCancel">Cancel</button>
+        </div>
+        <p class="modal-disclaimer">We'll send you the answer plus exclusive investment tips.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Blog Section -->
+  <section class="blog-section">
+    <div class="container">
+      <h2 class="section-title">Latest Insights</h2>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Real estate market trends" class="blog-image">
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="blog-date">Dec 15, 2024</span>
+              <span class="blog-category">Market Analysis</span>
+            </div>
+            <h3 class="blog-title">5 Real Estate Markets to Watch in 2025</h3>
+            <p class="blog-excerpt">Discover the emerging markets that savvy investors are targeting for maximum returns in the coming year.</p>
+            <a href="#" class="blog-read-more">Read More →</a>
+          </div>
+        </article>
+        <article class="blog-card">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Investment strategy" class="blog-image">
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="blog-date">Dec 12, 2024</span>
+              <span class="blog-category">Strategy</span>
+            </div>
+            <h3 class="blog-title">Passive Income: Myth or Reality?</h3>
+            <p class="blog-excerpt">We break down what it really takes to generate consistent passive income through real estate investments.</p>
+            <a href="#" class="blog-read-more">Read More →</a>
+          </div>
+        </article>
+        <article class="blog-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Tax benefits" class="blog-image">
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span class="blog-date">Dec 10, 2024</span>
+              <span class="blog-category">Tax Tips</span>
+            </div>
+            <h3 class="blog-title">Maximize Your Real Estate Tax Benefits</h3>
+            <p class="blog-excerpt">Learn about depreciation, 1031 exchanges, and other tax strategies that can boost your investment returns.</p>
+            <a href="#" class="blog-read-more">Read More →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Build Your Real Estate Portfolio?</h2>
+        <p class="cta-description">Join thousands of investors who trust Turtup with their real estate investments.</p>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <div class="cta-form-group">
+            <input 
+              type="email" 
+              id="ctaEmail" 
+              name="email" 
+              placeholder="Your email address" 
+              required 
+              class="cta-email-input"
+            >
+            <button type="submit" class="btn btn-primary cta-submit">Get Started Today</button>
+          </div>
+          <div class="error-message" id="cta-email-error"></div>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <!-- Font Selector Section -->
   <section class="font-selector-section">
