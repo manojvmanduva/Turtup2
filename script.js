@@ -77,12 +77,33 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Add click handlers to property cards
+  // Add click handlers to property action buttons
+  document.querySelectorAll('.action-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const propertyCard = this.closest('.property-card');
+      const title = propertyCard.querySelector('.property-title').textContent;
+      const location = propertyCard.querySelector('.property-location').textContent;
+      
+      if (this.classList.contains('notes-btn')) {
+        alert(`Opening notes for ${title} in ${location}. This would show detailed property analysis and notes.`);
+      } else if (this.classList.contains('analyze-btn')) {
+        alert(`Analyzing ${title} in ${location}. This would open a detailed financial analysis tool.`);
+      } else if (this.classList.contains('request-btn')) {
+        alert(`Requesting more information for ${title} in ${location}. A specialist will contact you soon.`);
+      }
+    });
+  });
+
+  // Keep general card click handler for the image area
   document.querySelectorAll('.property-card').forEach(card => {
-    card.addEventListener('click', function() {
-      const title = this.querySelector('.property-title').textContent;
-      const location = this.querySelector('.property-location').textContent;
-      alert(`Interested in ${title} in ${location}? Contact us for more details!`);
+    card.addEventListener('click', function(e) {
+      // Only trigger if clicking on the card itself, not the buttons
+      if (!e.target.closest('.action-btn')) {
+        const title = this.querySelector('.property-title').textContent;
+        const location = this.querySelector('.property-location').textContent;
+        alert(`Viewing details for ${title} in ${location}. This would open the full property page.`);
+      }
     });
   });
 
