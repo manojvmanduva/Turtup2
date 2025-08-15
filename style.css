@@ -335,7 +335,7 @@ body {
 
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
 
@@ -480,30 +480,37 @@ body {
 }
 
 .notes-btn {
-  background: #4299E1;
-  color: white;
+  background: linear-gradient(135deg, #006064 0%, #194D33 100%);
+  color: #F8F1E9;
 }
 
 .notes-btn:hover {
-  background: #3182CE;
+  background: linear-gradient(135deg, #194D33 0%, #006064 100%);
+  transform: translateY(-1px);
 }
 
 .analyze-btn {
-  background: #e53e3e;
-  color: white;
+  background: #D8A48F;
+  color: #2E3B4E;
+  border: 2px solid #D8A48F;
 }
 
 .analyze-btn:hover {
-  background: #c53030;
+  background: #C69681;
+  border-color: #C69681;
+  transform: translateY(-1px);
 }
 
 .request-btn {
-  background: #48BB78;
-  color: white;
+  background: transparent;
+  color: #006064;
+  border: 2px solid #006064;
 }
 
 .request-btn:hover {
-  background: #38A169;
+  background: #006064;
+  color: #F8F1E9;
+  transform: translateY(-1px);
 }
 
 /* Email Form Styles */
@@ -915,6 +922,14 @@ body {
 }
 
 /* CTA Section */
+
+@media (max-width: 1024px) {
+  .properties-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
 .cta-section {
   background: linear-gradient(135deg, #006064 0%, #194D33 100%);
   color: #F8F1E9;
