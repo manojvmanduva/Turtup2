@@ -181,6 +181,209 @@ body {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
+/* Turtle and Hare Race Section */
+.race-section {
+  height: 100vh;
+  min-height: 600px;
+  background: linear-gradient(180deg, #87CEEB 0%, #98FB98 50%, #90EE90 100%);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.race-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.race-track {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.race-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+.cloud-1 {
+  top: 10%;
+  left: 20%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.cloud-2 {
+  top: 15%;
+  right: 25%;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.cloud-3 {
+  top: 20%;
+  left: 60%;
+  animation: float 7s ease-in-out infinite;
+}
+
+.tree {
+  position: absolute;
+  font-size: 4rem;
+  z-index: 2;
+}
+
+.tree-1 {
+  bottom: 20%;
+  left: 15%;
+}
+
+.tree-2 {
+  bottom: 25%;
+  right: 20%;
+}
+
+.tree-3 {
+  bottom: 15%;
+  left: 70%;
+}
+
+.race-path {
+  position: absolute;
+  bottom: 30%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B4513 0px,
+    #8B4513 20px,
+    #D2691E 20px,
+    #D2691E 40px
+  );
+  border-radius: 4px;
+  z-index: 3;
+}
+
+.race-animals {
+  position: relative;
+  z-index: 4;
+}
+
+.turtle, .hare {
+  position: absolute;
+  font-size: 4rem;
+  transition: transform 0.1s ease-out;
+  bottom: 32%;
+}
+
+.turtle {
+  left: 5%;
+  z-index: 5;
+}
+
+.hare {
+  left: 10%;
+  z-index: 4;
+}
+
+.finish-line {
+  position: absolute;
+  right: 5%;
+  bottom: 25%;
+  font-size: 5rem;
+  z-index: 3;
+  animation: wave 2s ease-in-out infinite;
+}
+
+.race-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 6;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.race-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #006064;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.race-subtitle {
+  font-size: 1.2rem;
+  color: #2E3B4E;
+  margin: 0;
+  font-weight: 500;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .race-title {
+    font-size: 2rem;
+  }
+  
+  .race-subtitle {
+    font-size: 1rem;
+  }
+  
+  .turtle, .hare {
+    font-size: 3rem;
+  }
+  
+  .finish-line {
+    font-size: 4rem;
+  }
+  
+  .cloud, .tree {
+    font-size: 2.5rem;
+  }
+  
+  .race-text {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+}
+
 /* Why Section */
 .why-section {
   padding: 5rem 0;

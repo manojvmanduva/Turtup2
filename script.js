@@ -293,6 +293,112 @@ function resetFont() {
   }
 }
 
+// Turtle and Hare Race Parallax Effect
+function initRaceParallax() {
+  const turtle = document.getElementById('turtle');
+  const hare = document.getElementById('hare');
+  const raceSection = document.querySelector('.race-section');
+  
+  if (!turtle || !hare || !raceSection) return;
+  
+  let isRaceVisible = false;
+  let lastScrollY = window.scrollY;
+  let turtleProgress = 5; // Start at 5%
+  let hareProgress = 10; // Start at 10%
+  
+  // Check if race section is visible
+  const raceObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      isRaceVisible = entry.isIntersecting;
+    });
+  }, { threshold: 0.1 });
+  
+  raceObserver.observe(raceSection);
+  
+  function updateRacePositions() {
+    if (!isRaceVisible) return;
+    
+    const currentScrollY = window.scrollY;
+    const scrollDelta = currentScrollY - lastScrollY;
+    const scrollSpeed = Math.abs(scrollDelta);
+    
+    if (scrollDelta !== 0) {
+      // Turtle moves consistently (slow and steady)
+      turtleProgress += scrollSpeed * 0.02;
+      
+      // Hare moves in bursts (fast then pauses)
+      if (Math.random() > 0.7) { // 30% chance to move
+        hareProgress += scrollSpeed * 0.08; // Moves faster when it moves
+      }
+      
+      // Ensure they don't go past the finish line (85%)
+      turtleProgress = Math.min(turtleProgress, 85);
+      hareProgress = Math.min(hareProgress, 85);
+      
+      // Apply positions
+      turtle.style.left = `${turtleProgress}%`;
+      hare.style.left = `${hareProgress}%`;
+      
+      // Add bounce effect when moving
+      if (scrollSpeed > 1) {
+        turtle.style.transform = 'translateY(-5px)';
+        hare.style.transform = 'translateY(-8px)';
+        
+        setTimeout(() => {
+          turtle.style.transform = 'translateY(0)';
+          hare.style.transform = 'translateY(0)';
+        }, 200);
+      }
+      
+      // Parallax effect for background elements
+      const clouds = document.querySelectorAll('.cloud');
+      const trees = document.querySelectorAll('.tree');
+      
+      clouds.forEach((cloud, index) => {
+        const speed = 0.5 + (index * 0.2);
+        cloud.style.transform = `translateX(${scrollDelta * speed}px)`;
+      });
+      
+      trees.forEach((tree, index) => {
+        const speed = 0.3 + (index * 0.1);
+        tree.style.transform = `translateX(${scrollDelta * speed * -1}px)`;
+      });
+      
+      // Reset background element positions gradually
+      setTimeout(() => {
+        clouds.forEach(cloud => {
+          cloud.style.transform = 'translateX(0)';
+        });
+        trees.forEach(tree => {
+          tree.style.transform = 'translateX(0)';
+        });
+      }, 100);
+    }
+    
+    lastScrollY = currentScrollY;
+  }
+  
+  // Throttled scroll listener for smooth performance
+  let ticking = false;
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateRacePositions();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  
+  window.addEventListener('scroll', onScroll, { passive: true });
+  
+  // Optional: Reset race on page refresh
+  window.addEventListener('beforeunload', () => {
+    turtleProgress = 5;
+    hareProgress = 10;
+  });
+}
+
 // Add intersection observer for animations
 const observerOptions = {
   threshold: 0.1,
@@ -408,6 +514,9 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   });
+
+  // Initialize race parallax effect
+  initRaceParallax();
 
   // Font Selector functionality
   const fontSelector = document.getElementById('fontSelector');
